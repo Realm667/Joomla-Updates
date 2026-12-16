@@ -1,0 +1,10 @@
+{
+  "slug": "consent-control",
+  "version": "2.0.5",
+  "requires": "6.2",
+  "requires_php": "8.1",
+  "tested": "7.2",
+  "sha256": "5f6b176c89f71e7c31742dd391e1cd45d8fe7bea65132b3ecdcbe217a3761410",
+  "package": "https://plugins.pulswerk.net/dgm-consent-control/wordpress/releases/consent-control-wordpress-2.0.5.zip",
+  "changes": "DGM Consent Control 2.0.5 - Revoke one-time embeds, restrict local analysis and improve compatibility checks for cached and optimized pages."
+}

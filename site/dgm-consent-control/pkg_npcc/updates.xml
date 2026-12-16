@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<updates>
+  <update>
+    <name>DGM Consent Control</name>
+    <description>DGM Consent Control – Joomla-Paket</description>
+    <element>pkg_npcc</element>
+    <type>package</type>
+    <client>site</client>
+    <version>2.0.5</version>
+    <downloads>
+      <downloadurl type="full" format="zip">https://plugins.pulswerk.net/dgm-consent-control/pkg_npcc/releases/pkg_npcc-2.0.5.zip</downloadurl>
+    </downloads>
+    <tags>
+      <tag>stable</tag>
+    </tags>
+    <targetplatform name="joomla" version="(4\.4|5\.[0-9]+|6\.[0-9]+)" />
+    <php_minimum>8.1</php_minimum>
+    <sha256>fde79f119402b73de8973a43901100ac7ae571896d4e6c95546e15cc0696f2f9</sha256>
+    <maintainer>Pulswerk GmbH</maintainer>
+  </update>
+</updates>

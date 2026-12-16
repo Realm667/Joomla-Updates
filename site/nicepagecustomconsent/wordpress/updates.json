@@ -1,0 +1,10 @@
+{
+  "slug": "consent-control",
+  "version": "2.0.3",
+  "requires": "6.2",
+  "requires_php": "8.1",
+  "tested": "7.2",
+  "sha256": "49bfbcb7d4f66df20b7b30909753f4d8f30898ada4c1fa9e2497a254438b26f0",
+  "package": "https://plugins.pulswerk.net/nicepagecustomconsent/wordpress/releases/consent-control-wordpress-2.0.3.zip",
+  "changes": "DGM Consent Control 2.0.3 - Updates now use /dgm-consent-control/. Existing settings are retained."
+}

@@ -1,0 +1,30 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>DGM Consent Control 2.0.3</title><style>body{font:1rem/1.6 system-ui;color:#162739;max-width:46rem;margin:6vh auto;padding:1rem}code{overflow-wrap:anywhere}a{color:#14549e}</style><main><h1>DGM Consent Control 2.0.3</h1><p>16. Dezember 2026 · PHP ab 8.1 · GPL 2 oder höher</p><p>Diese Version stellt den Updatepfad auf /dgm-consent-control/ um. Bestehende Einstellungen bleiben erhalten.</p><h2>Installationspakete</h2><p><a href="https://plugins.pulswerk.net/dgm-consent-control/pkg_npcc/releases/pkg_npcc-2.0.3.zip">pkg_npcc-2.0.3.zip</a><br>SHA-256<br><code>d2deb1f7da9389775a931ace93bf9fb8e99905afe3aeddd235f13b6c3636d3b3</code></p><p><a href="https://plugins.pulswerk.net/dgm-consent-control/wordpress/releases/consent-control-wordpress-2.0.3.zip">consent-control-wordpress-2.0.3.zip</a><br>SHA-256<br><code>49bfbcb7d4f66df20b7b30909753f4d8f30898ada4c1fa9e2497a254438b26f0</code></p><p><a href="https://plugins.pulswerk.net/nicepagecustomconsent/wordpress/releases/consent-control-wordpress-2.0.3.zip">WordPress – bisherige Downloadadresse</a><br>SHA-256<br><code>49bfbcb7d4f66df20b7b30909753f4d8f30898ada4c1fa9e2497a254438b26f0</code></p><h2>Pakete prüfen</h2>
+<p>Die Prüfung lädt die drei Dateien direkt von diesem Server in den Arbeitsspeicher und vergleicht ihre SHA-256-Prüfsummen. Es wird nichts installiert.</p>
+<button type="button" id="verify">Downloads prüfen</button>
+<script>
+const button = document.querySelector('#verify');
+async function verify(link) {
+ const row = link.parentNode;
+ const expected = row.querySelector('code').textContent;
+ let status = row.querySelector('output');
+ if (!status) {
+  status = document.createElement('output');
+  row.append(document.createElement('br'), status);
+ }
+ status.textContent = 'Wird geprüft …';
+ try {
+  const response = await fetch(link.href, {cache:'no-store', credentials:'omit', mode:'same-origin', redirect:'error', signal: AbortSignal.timeout(20000)});
+  if (response.status !== 200) throw new Error('HTTP '+response.status);
+  const bytes = await response.arrayBuffer();
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  const actual = Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('');
+  if (actual !== expected) throw new Error('Abweichende Prüfsumme. Bitte nicht installieren.');
+  status.textContent = 'Geprüft · HTTP 200 · '+bytes.byteLength+' Byte · SHA-256 stimmt überein';
+ } catch (e) { status.textContent = 'Prüfung fehlgeschlagen · '+e.message; }
+}
+button.addEventListener('click',async ()=>{
+ button.disabled = true;
+ try { await Promise.all([...document.querySelectorAll('main a')].map(verify)); }
+ finally { button.disabled = false; }
+});
+</script></main></html>

@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<changelogs>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.49</version>
+        <fix>
+            <item>Einheitlicher Texteinzug für die Kategoriebeschreibungen, auch bei „Analyse &amp; externe Inhalte“.</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.48</version>
+        <addition>
+            <item>Joomla-Startdashboard: direkter Schnellzugriff auf die Consent-Einstellungen.</item>
+            <item>Eigene Regeln als JSON exportieren und importieren; keine Kopie von Lizenzdaten oder Presets.</item>
+        </addition>
+        <change>
+            <item>Mobiler Cookie-Button mit kompaktem Symbol bei erhaltener Screenreader-Beschriftung.</item>
+        </change>
+        <fix>
+            <item>Kein wechselnder Kartenhintergrund unter Eigene Regeln beim Überfahren.</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.47</version>
+        <fix>
+            <item>Kalender und Google Maps zeigen bei passender Einwilligung keinen erneuten Freigabehinweis und laden erst bei Sichtbarkeit.</item>
+            <item>Der dauerhafte Termin-Direktlink bleibt bei Bedarf ohne doppelten Link erhalten.</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.46</version>
+        <addition>
+            <item>Google Kalender und Terminbuchungsseiten: automatisches Laden sichtbarer Einbettungen nach aktualisierter Kategorie-Einwilligung oder Einzelfreigabe per Klick.</item>
+            <item>Optional immer erst per Klick; sichtbarer Direktlink bleibt erhalten.</item>
+        </addition>
+        <fix>
+            <item>Bekannte Kalendereinbettungen werden vor dem Start des Nicepage-Lazy-Loaders übernommen.</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.45</version>
+        <fix>
+            <item>Menübezogene Regeln werden für HTML, Browser-Runtime und CSP einheitlich ausgewählt.</item>
+            <item>Alle Kandidaten responsiver Bildlisten werden geprüft; ein zulässiges separates Ersatzbild bleibt erhalten.</item>
+        </fix>
+        <addition>
+            <item>Gemeinsame Suche und kombinierbare Filter für Presets und eigene Regeln.</item>
+            <item>Geschützte, lokalisierte Diagnoseansicht mit Entscheidungsgründen und Regelzuordnung direkt auf der geprüften Seite.</item>
+        </addition>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.44</version>
+        <change>
+            <item>Das lizenzierte Agenturpaket übergibt den nativen Joomla-Downloadschlüssel beim ersten Installationslauf an die anschließend vom Joomla-Core angelegte Updatequelle.</item>
+            <item>Der Agenturschlüssel hat bei einer bewusst ausgeführten Agenturpaket-Installation Vorrang vor einer bereits vorhandenen nativen Updatequellenbelegung.</item>
+        </change>
+        <fix>
+            <item>Die Lizenz wird nun bereits nach der ersten Installation des Agenturpakets erkannt; eine zweite Installation ist nicht mehr erforderlich.</item>
+            <item>Der Klartext-Bootstrap wird erst entfernt, nachdem Lizenzstatus und Pluginparameter gespeichert und die native Updatequellenanlage vorbereitet wurden.</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.43</version>
+        <addition>
+            <item>Vimeo als standardmäßig aktives Preset mit derselben Click-to-load-Logik wie YouTube ergänzt.</item>
+            <item>Eigene Vimeo-Hinweise und Aktionen in allen zwölf Pluginsprachen ergänzt.</item>
+            <item>Automatisierte Filter-, CSP-, Lokalisierungs- und Browsertests für mehrere Vimeo-Einbettungen ergänzt.</item>
+        </addition>
+        <change>
+            <item>Ein ausdrücklicher Klick lädt ausschließlich das gewählte Vimeo-Video einmalig, erhält den DNT-Parameter und verändert die allgemeine Cookie-Auswahl nicht.</item>
+            <item>Vimeo-Medienmuster vermeiden eine anbieterweite Akamai-Wildcard und reduzieren damit falsche Treffer.</item>
+        </change>
+        <fix>
+            <item>Im laufenden Seitenaufruf gespeicherte Einwilligungen werden sofort als gültig markiert und nicht mehr durch zeitversetzte UI-Initialisierung überschrieben.</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.42</version>
+        <addition>
+            <item>Joomla 4.4 als unterstützte Plattform ergänzt; Joomla 5 und 6 bleiben unterstützt.</item>
+            <item>Automatisierte Kompatibilitätsprüfung gegen den offiziellen Joomla-4.4.14-Quellstand ergänzt.</item>
+        </addition>
+        <change>
+            <item>Ereignisbehandlung verwendet die versionsübergreifende Event-Basisklasse und unterstützt positionsbasierte Joomla-4.4- sowie benannte Joomla-5/6-Argumente.</item>
+            <item>Installer und beide nativen Update-Feeds deklarieren einheitlich Joomla 4.4, 5 und 6 bei PHP 8.1 oder neuer.</item>
+        </change>
+        <fix>
+            <item>Abhängigkeiten von erst ab Joomla 5 verfügbaren konkreten Eventklassen entfernt.</item>
+            <item>Anwendungsermittlung und Dependency Injection um einen Joomla-4.4-kompatiblen Fallback ergänzt.</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.41</version>
+        <addition>
+            <item>Inline-Hinweis direkt an der Convert-Forms-reCAPTCHA-Position ergänzt, solange Formularversand nicht freigegeben ist.</item>
+            <item>Hinweis-, Lade-, Fehler- und Aktionsbeschriftungen in allen zwölf Pluginsprachen ergänzt.</item>
+        </addition>
+        <change>
+            <item>Die Inline-Aktion gibt ausschließlich Formularversand frei, lädt reCAPTCHA ohne Seitenreload nach und sendet das Formular nicht automatisch ab.</item>
+            <item>Bereits eingegebene Werte bleiben erhalten; mehrere Formulare und reCAPTCHA-Felder werden gemeinsam initialisiert.</item>
+        </change>
+        <fix>
+            <item>Ein Submit-Guard verhindert stille Formularfehler, solange reCAPTCHA nicht bereit ist.</item>
+            <item>Fehlgeschlagene Google-API-Ladevorgänge bleiben sichtbar und wiederholbar, ohne automatische Anfrage-Endlosschleife.</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.40</version>
+        <fix>
+            <item>Der dauerhafte Einstellungsbutton ändert bei fehlender Nicepage-Cookie-Sektion keine Einwilligung mehr, löscht keine Cookies oder Storage-Daten und lädt die Seite nicht neu.</item>
+            <item>Ist der Nicepage-Dialog vorhanden, aber zunächst ausgeblendet, wird er weiterhin zuverlässig geöffnet.</item>
+        </fix>
+        <addition>
+            <item>Gut sichtbare, schließbare und per Tastatur bedienbare Besuchermeldung ergänzt, wenn die Cookie-Einstellungen nicht verfügbar sind.</item>
+            <item>Präzise, nur für berechtigte Administratoren ausgelieferte Diagnose mit Hinweis auf die Nicepage-Einstellung hideCookies ergänzt.</item>
+        </addition>
+        <language>
+            <item>Besuchermeldung, Schließen-Beschriftung und Administrator-Diagnose in allen zwölf Pluginsprachen ergänzt.</item>
+        </language>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.39</version>
+        <fix>
+            <item>Lokalen Convert-Forms-reCAPTCHA-v3-Initialisierer bis zur Einwilligung in Formularversand blockiert, sodass ohne Google-API kein grecaptcha-is-not-defined-Fehler mehr entsteht.</item>
+            <item>Späte Freigabe nach abgeschlossenem DOM-Laden initialisiert Google reCAPTCHA v3 ohne manuellen Seitenreload vollständig nach.</item>
+        </fix>
+        <change>
+            <item>Updatefeste Consent-Bridge lädt die Google-API genau einmal, wartet auf grecaptcha.ready und führt erst danach jeden eindeutigen Convert-Forms-Initialisierer einmal aus.</item>
+            <item>Mehrere Convert-Forms-Formulare, doppelte Script-Tags, wiederholtes Speichern und der alternative API-Host recaptcha.net werden unterstützt.</item>
+        </change>
+        <security>
+            <item>Ohne Formular-Consent bleiben Google-reCAPTCHA-Skripte, Frames, Requests und Cookies blockiert; ein Widerruf gilt zuverlässig für den nächsten Seitenaufruf.</item>
+        </security>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.38</version>
+        <addition>
+            <item>Technisch notwendiges EngageBox-Preset für First-Party-Popup-Steuerung ergänzt.</item>
+            <item>EngageBox-Cookies nrid, tvp, tvs, der Präfix engagebox_ und lokaler Steuercode werden gezielt erkannt.</item>
+        </addition>
+        <change>
+            <item>EngageBox-Preset wird standardmäßig aktiviert, ohne externe Domains freizugeben.</item>
+            <item>Hinweis zur installationsbezogenen Kategorieprüfung bei EngageBox-Statistik oder Zielgruppensteuerung ergänzt.</item>
+        </change>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.37</version>
+        <change>
+            <item>Joomla-Extension-Anzeigenamen gemäß JED-System-Plugin-Konvention auf System - Consent Control for Nicepage geändert.</item>
+            <item>Eigenständigen Produktnamen, technische Identitäten, Lizenzzuordnungen und Updatepfade unverändert beibehalten.</item>
+        </change>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.36</version>
+        <addition>
+            <item>Einheitliche Pulswerk-Copyright- und GPL-Header sowie vollständigen Joomla-Direktzugriffsschutz in allen ausgelieferten PHP-Dateien ergänzt.</item>
+            <item>Englische Produktbeschreibung und Hinweis auf die unabhängige Entwicklung ohne Verbindung oder Unterstützung durch Nicepage ergänzt.</item>
+        </addition>
+        <change>
+            <item>Sichtbaren Produktnamen JED- und markenverträglich auf Consent Control for Nicepage geändert; technische Identitäten, Produkt-ID und Updatepfade bleiben unverändert.</item>
+            <item>Entwicklungs-Tests aus Installationsmanifest und Installationspaket entfernt; das Paket-Gate weist Tests und Test-Fixtures ab.</item>
+            <item>GPL-Langform im Manifest sowie Zugriff auf das Nicepage-Consent-Cookie über die Joomla-Input-API für die JED-Prüfung vereinheitlicht.</item>
+        </change>
+        <security>
+            <item>GPL-Funktionalität bleibt ohne Lizenzaktivierung vollständig nutzbar; Lizenz- und Tarifstatus steuern ausschließlich offizielle Downloads, Updates und enthaltene Dienste.</item>
+        </security>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.35</version>
+        <change>
+            <item>Die nicht benötigte Funktion zur Neuregistrierung geklonter Installationen wurde vollständig aus Oberfläche, Aktionsverarbeitung, JavaScript, Servicelogik, Übersetzungen und Dokumentation entfernt.</item>
+            <item>Die stabile anonyme Installations-ID bleibt bei normalen Installationen und Updates unverändert erhalten.</item>
+        </change>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.34</version>
+        <addition>
+            <item>Lizenzaktivierung und kontrollierten Lizenzwechsel direkt im Tab „Updates und Lizenz“ ergänzt.</item>
+            <item>Kontrollierte Neuregistrierung geklonter Installationen mit neuer anonymer Instanz-ID ergänzt.</item>
+        </addition>
+        <change>
+            <item>Tarifname, Website-Limit beziehungsweise unbegrenzter Status, Updateberechtigung und Prüfzeitpunkt werden aus der tatsächlichen Lizenzserverantwort dargestellt.</item>
+            <item>Aktivierungs- und Tarifmetadaten bleiben bei normalen Joomla-Speichervorgängen und Pluginupdates erhalten.</item>
+        </change>
+        <security>
+            <item>Vollständige Lizenzschlüssel und Aktivierungstoken werden nie gerendert oder geloggt und lokal authentifiziert verschlüsselt gespeichert.</item>
+            <item>Ein Lizenzwechsel gibt die bisherige Website-Zuordnung zuerst sicher frei; bei einem Serverfehler bleiben bestehende Verbindung und Consent-Funktionen unverändert.</item>
+        </security>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.33</version>
+        <addition>
+            <item>Unterstützung für Single-Site, Professional 10, Agency Unlimited und explizite Legacy-Tarife ergänzt.</item>
+        </addition>
+        <change>
+            <item>Signierte Tarifnamen und Website-Limits werden geprüft und in der Updatezugangsübersicht dargestellt.</item>
+        </change>
+        <security>
+            <item>Tariflimits begrenzen ausschließlich offizielle Downloads, Updates und enthaltene Dienste; installierte Consent-Funktionen bleiben bei Lizenz- und Serverproblemen aktiv.</item>
+        </security>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.30</version>
+        <fix>
+            <item>Der Button zum Hinzufügen eigener Regeln bleibt innerhalb des Joomla-Repeatable-Subforms und erzeugt wieder zuverlässig neue Regelzeilen.</item>
+            <item>Schaltfläche und Leerzustand bleiben sichtbar, solange noch keine eigene Regel vorhanden ist.</item>
+        </fix>
+        <change>
+            <item>Den vollständigen Lebenszyklus eigener Regeln mit Prüfungen für Anlegen, Speichern, Laufzeitzuordnung, Bearbeiten, Deaktivieren und Entfernen abgesichert.</item>
+            <item>Alle Frontend- und Backend-Assets verwenden die Pluginversion als Cachekennung, damit Browser nach einem Joomla-Update zuverlässig den aktuellen Code laden.</item>
+        </change>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.29</version>
+        <fix>
+            <item>Alte namenlose Query-Fragmente und kurzlebige Übergangs-Token werden aus der zugeordneten Joomla-Updatequelle vollständig entfernt.</item>
+        </fix>
+        <change>
+            <item>Installation, Upgrade und „Updatezugang testen“ schreiben ausschließlich den kanonischen Wert `dlid=&lt;Downloadschlüssel&gt;` in die exakt zugeordnete Updatequelle.</item>
+        </change>
+        <security>
+            <item>Überholte Zugangstoken bleiben nach erfolgreicher Migration nicht mehr unnötig in `#__update_sites.extra_query` gespeichert oder sichtbar.</item>
+        </security>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.28</version>
+        <addition>
+            <item>Native Joomla-Downloadschlüssel mit dauerhaften, getrennten und serverseitig rotierbaren Zugangsdaten eingeführt.</item>
+            <item>Direkten Link zur Joomla-Updatequellenverwaltung und die Aktion „Updatezugang testen“ ergänzt.</item>
+        </addition>
+        <change>
+            <item>Bestehende verschlüsselte Lizenzdaten werden beim Upgrade automatisch in den nativen `dlid` der zugeordneten Updatequelle migriert.</item>
+            <item>Den Tab in „Updates und Lizenz“ umbenannt und auf eine kompakte Statusübersicht ohne E-Mail- und Lizenzschlüsselfelder reduziert.</item>
+            <item>Alle neuen Texte und Tooltips in sämtlichen zwölf unterstützten Sprachen ergänzt.</item>
+        </change>
+        <security>
+            <item>Der eigentliche Lizenzschlüssel erscheint nie in Update-URLs; der bisherige kurzlebige Token bleibt ausschließlich als Übergangs-Fallback erhalten.</item>
+            <item>Widerrufene, manipulierte und rotierte Downloadschlüssel werden serverseitig abgelehnt, ohne Consent-Funktionen zu deaktivieren.</item>
+        </security>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.27</version>
+        <change>
+            <item>Den verifizierten Funktionsstand von Version 1.0.24 als saubere Entwicklungsbasis wiederhergestellt.</item>
+            <item>Paket-, Laufzeit-, Asset-, Test- und Dokumentationsversion einheitlich auf 1.0.27 angehoben.</item>
+        </change>
+        <fix>
+            <item>Die fehlerhaften Änderungen aus den Zwischenständen 1.0.25 und 1.0.26 wurden bewusst nicht übernommen.</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.26</version>
+        <addition>
+            <item>Joomla-Download-Key-Schnittstelle für zentrale Updateverwaltungen wie YourSites veröffentlicht.</item>
+        </addition>
+        <change>
+            <item>Kurzlebiger Update-Token wird mit dem eigenen Joomla-Update-Site-Datensatz synchronisiert und bei ungültiger oder gelöschter Lizenz entfernt.</item>
+            <item>Die erhöhte Paketversion bietet die Download-Key-Integration als neues ClientSite-Update an.</item>
+        </change>
+        <security>
+            <item>Geschützte Downloads verwenden weiterhin ausschließlich widerrufbare opaque Update-Tokens; Lizenzschlüssel und E-Mail-Adressen erscheinen nicht in Feed-URLs.</item>
+        </security>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.24</version>
+        <addition>
+            <item>Kontextbezogene Hilfe-Tooltips für sämtliche erklärungsbedürftigen Einstellungsbereiche ergänzt.</item>
+        </addition>
+        <change>
+            <item>Standardfelder, Presets, Kategoriezuordnung, eigene Regeln und Lizenzfelder verwenden ein einheitliches Hilfe-Symbol.</item>
+        </change>
+        <language>
+            <item>Neue Hilfetexte in allen zwölf Pluginsprachen lokalisiert und für Maus, Tastatur sowie Screenreader zugänglich gemacht.</item>
+        </language>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.23</version>
+        <addition>
+            <item>Kompakte, responsive Farblegende für die vier Nicepage-Einwilligungskategorien in der technischen Regelverwaltung ergänzt.</item>
+        </addition>
+        <change>
+            <item>Direkt im Backend erläutert, dass der linke Farbstreifen die zugeordnete Kategorie und nicht den Aktivierungsstatus eines Presets kennzeichnet.</item>
+        </change>
+        <language>
+            <item>Farblegende und Erklärung in allen zwölf Pluginsprachen lokalisiert.</item>
+        </language>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.22</version>
+        <addition>
+            <item>Lokalisierter Bereich „Lizenz und Updates“ mit maskiertem Schlüssel, Status, Lizenzumfang und Prüfzeitpunkten ergänzt.</item>
+            <item>Geschützte Joomla-Updates über einen separaten, lokal verschlüsselten Update-Token integriert.</item>
+        </addition>
+        <security>
+            <item>Ed25519-signierte Receipts werden strikt geprüft; Lizenzschlüssel und Update-Token werden mit XChaCha20-Poly1305 verschlüsselt gespeichert.</item>
+            <item>Token werden ausschließlich an die geprüfte HTTPS-Download-URL auf plugins.pulswerk.net angehängt.</item>
+            <item>Consent- und Cookie-Funktionen bleiben bei jedem Lizenz- oder Netzwerkfehler vollständig aktiv.</item>
+        </security>
+        <language>
+            <item>Lizenzoberfläche in allen zwölf Pluginsprachen ergänzt und sichtbaren Namen exakt auf Nicepage Consent Control for Joomla vereinheitlicht.</item>
+        </language>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.21</version>
+        <change>
+            <item>Administrator-Assets werden vor der Darstellung der Pluginfelder zuverlässig geladen.</item>
+            <item>Technische Regelverwaltung mit kompakter Informationshierarchie, Akkordeongruppen, Live-Suche, Statusfiltern und Zählern neu gestaltet.</item>
+            <item>Presets erhalten zugängliche Schalter, Statuschips, farbcodierte Kategorien und übersichtlichere technische Details.</item>
+            <item>Eigene Regeln werden responsiv als Karten statt als überbreite Tabelle dargestellt.</item>
+        </change>
+        <language>
+            <item>Alle neuen Bedienelemente sind in sämtlichen zwölf Pluginsprachen lokalisiert.</item>
+        </language>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.20</version>
+        <change>
+            <item>Sichtbaren Produktnamen und Joomla-Pluginnamen in Nicepage Consent Control for Joomla geändert.</item>
+            <item>Kurz- und Langbeschreibungen an den vollständigen Funktionsumfang angepasst und in alle zwölf Pluginsprachen übertragen.</item>
+            <item>Alle sichtbaren Produkttexte in Paket, Dokumentation, Tests und Update-Metadaten vereinheitlicht.</item>
+        </change>
+        <security>
+            <item>Joomla-Element, Pluginordner, Dateinamen, Gruppe, Namespace, Sprachschlüsselpräfix, Media-Ziel, Parameter und Updatepfad bleiben für bestehende Installationen unverändert.</item>
+        </security>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.19</version>
+        <addition>
+            <item>17 neue Presets für Analyse, Werbung, Medien, Karten, Captchas, Terminbuchung, Newsletter und HubSpot ergänzt.</item>
+            <item>Eigene Matomo-Tracking-Domains und generisches Click-to-load für neue Iframe-Dienste ergänzt.</item>
+        </addition>
+        <change>
+            <item>Alle neuen Presets standardmäßig deaktiviert, damit bestehende Installationen ihr Verhalten beim Update nicht ändern.</item>
+            <item>Presetverwaltung in allen zwölf unterstützten Sprachen erweitert.</item>
+        </change>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.18</version>
+        <change>
+            <item>Google- und Meta-Presets mit eigenen Regeln in einem gemeinsamen Tab Technische Regeln konsolidiert.</item>
+            <item>Bestehende Preset-, Kategorie-, Platzhalter- und eigene Regelparameter unverändert beibehalten.</item>
+        </change>
+        <addition>
+            <item>Kompakte Presetzeilen mit Aktivierung, Kategorie und aufklappbaren technischen Details ergänzt.</item>
+            <item>Neue Verwaltungsoberfläche in allen zwölf unterstützten Sprachen lokalisiert.</item>
+        </addition>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.17</version>
+        <addition>
+            <item>Vollständige Lokalisierungen für Italienisch, Niederländisch, Polnisch und Portugiesisch (Portugal) ergänzt.</item>
+            <item>Vollständige Lokalisierungen für Tschechisch, Rumänisch, Türkisch und Dänisch ergänzt.</item>
+        </addition>
+        <language>
+            <item>Alle zwölf Sprachpakete enthalten dieselben 83 Backend- und Frontend-Sprachschlüssel.</item>
+        </language>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.16</version>
+        <change>
+            <item>Sichtbaren Produktnamen in allen Sprachen vereinheitlicht.</item>
+            <item>Internen Joomla-Bezeichner und Updatepfad für bestehende Installationen unverändert beibehalten.</item>
+        </change>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.15</version>
+        <change>
+            <item>Lizenzangabe im Joomla-Manifest ausdrücklich auf GNU/GPL Version 2 oder neuer vereinheitlicht.</item>
+        </change>
+        <addition>
+            <item>Vollständigen offiziellen GNU-GPL-v2-Lizenztext als LICENSE.txt in das Installationspaket aufgenommen.</item>
+        </addition>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.14</version>
+        <addition>
+            <item>Vollständige spanische Lokalisierung für Backend und Frontend ergänzt.</item>
+            <item>Vollständige französische Lokalisierung für Backend und Frontend ergänzt.</item>
+        </addition>
+        <language>
+            <item>Alle 83 Sprachschlüssel sind nun auf Deutsch, Englisch, Spanisch und Französisch verfügbar.</item>
+        </language>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.13</version>
+        <change>
+            <item>Sichtbarer Plugin-Name in Deutsch und Englisch auf Pulswerk vereinheitlicht.</item>
+            <item>Joomla-Manifest um vollständige Autor-, Kontakt- und Website-Angaben ergänzt.</item>
+        </change>
+        <addition>
+            <item>Internes Joomla-Erweiterungselement explizit im Manifest hinterlegt.</item>
+        </addition>
+    </changelog>
+    <changelog>
+        <element>nicepagecustomconsent</element>
+        <type>plugin</type>
+        <version>1.0.12</version>
+        <addition>
+            <item>Native Joomla-Updatequelle unter plugins.pulswerk.net registriert.</item>
+        </addition>
+        <change>
+            <item>Versionierte Installationspakete werden mit einer SHA-256-Prüfsumme veröffentlicht.</item>
+        </change>
+        <note>
+            <item>Diese Version muss auf vorhandenen Installationen einmalig manuell installiert werden. Nachfolgende Versionen werden von Joomla automatisch erkannt.</item>
+        </note>
+    </changelog>
+</changelogs>
