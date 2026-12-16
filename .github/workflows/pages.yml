@@ -71,7 +71,7 @@ jobs:
             git archive HEAD^ site | tar -x -C previous
           fi
           python archive.py stage
-          python channel.py probe stage --base "${BASE%/}/" --tries 24
+          python channel.py probe stage --base "${BASE%/}/" --tries 49
   feeds:
     needs: packages
     environment:
@@ -93,4 +93,4 @@ jobs:
       - name: Verify all files including legacy URLs
         env:
           BASE: ${{ steps.deploy.outputs.page_url }}
-        run: python channel.py probe site --base "${BASE%/}/" --tries 24
+        run: python channel.py probe site --base "${BASE%/}/" --tries 49
