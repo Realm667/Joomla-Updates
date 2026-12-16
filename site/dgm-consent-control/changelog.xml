@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<changelogs>
+  <changelog>
+    <element>pkg_npcc</element>
+    <type>package</type>
+    <version>2.0.6</version>
+    <note>
+      <item>DGM Consent Control bezieht künftige Updates für Joomla und WordPress über https://plugins.dg-media.com/. Joomla übernimmt die neue Paketquelle. WordPress aktualisiert den Update-Cache.</item>
+    </note>
+  </changelog>
+  <changelog>
+    <element>nicepagecustomconsent</element>
+    <type>plugin</type>
+    <version>2.0.6</version>
+    <note>
+      <item>DGM Consent Control bezieht künftige Updates für Joomla und WordPress über https://plugins.dg-media.com/. Joomla übernimmt die neue Paketquelle. WordPress aktualisiert den Update-Cache.</item>
+    </note>
+  </changelog>
+</changelogs>
