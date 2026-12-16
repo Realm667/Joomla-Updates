@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<changelogs>
+  <changelog>
+    <element>pkg_dgmsuite</element>
+    <type>package</type>
+    <version>1.8.4</version>
+    <note>
+      <item>Die DGM Plugin Suite bezieht künftige Joomla-Updates über https://plugins.dg-media.com/. Einstellungen und Galerien bleiben erhalten.</item>
+    </note>
+  </changelog>
+</changelogs>
