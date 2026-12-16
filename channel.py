@@ -12,7 +12,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
-BASE = 'https://plugins.pulswerk.net/'
+BASE = 'https://plugins.dg-media.com/'
+LEGACY_BASE = 'https://plugins.pulswerk.net/'
 SUITE = 'dgm-plugin-suite'
 CC = 'dgm-consent-control'
 OLD = 'nicepagecustomconsent'
@@ -102,11 +103,14 @@ def verify(site, baseline=False):
               u.findtext('client') == 'site' and u.findtext('tags/tag') == 'stable', k)
         check(u.findtext('folder') == ('system' if kind == 'plugin' else None), k)
         pkg = f'{SUITE}/pkg_dgmsuite-{v}.zip' if app == SUITE else f'{CC}/pkg_npcc/releases/pkg_npcc-{v}.zip'
-        check(len(u.findall('downloads/downloadurl')) == 1 and u.findtext('downloads/downloadurl') == BASE + pkg, k)
+        origin = LEGACY_BASE if (app, v) in {(SUITE, '1.8.3'), (CC, '2.0.5')} else BASE
+        if origin == LEGACY_BASE:
+            check(items[k] == PIN[k], 'Legacy feed changed: ' + k)
+        check(len(u.findall('downloads/downloadurl')) == 1 and u.findtext('downloads/downloadurl') == origin + pkg, k)
         check(u.findtext('sha256') == items[pkg], 'Wrong digest ' + k)
         log = u.findtext('changelogurl')
         if log is not None:
-            check(log == BASE + app + '/changelog.xml', k)
+            check(log == origin + app + '/changelog.xml', k)
             entries = ET.parse(site / app / 'changelog.xml').findall('changelog')
             check(any(x.findtext('version') == v and x.findtext('element') == element and
                       x.findtext('type') == kind and x.findtext('note/item') for x in entries), k)
@@ -114,12 +118,15 @@ def verify(site, baseline=False):
             name = 'pkg_dgmsuite.xml' if app == SUITE else 'pkg_npcc.xml'
             manifest = ET.fromstring(z.read(name))
             check(manifest.findtext('version') == v and manifest.findtext('updateservers/server') ==
-                  BASE + app + ('/updates.xml' if app == SUITE else '/pkg_npcc/updates.xml'), k)
+                  origin + app + ('/updates.xml' if app == SUITE else '/pkg_npcc/updates.xml'), k)
     for app, v in [(OLD, '2.0.3'), (CC, versions[CC])]:
         wp = json.loads((site / app / 'wordpress/updates.json').read_bytes())
         key = f'{app}/wordpress/releases/consent-control-wordpress-{v}.zip'
+        origin = LEGACY_BASE if app == OLD or v == '2.0.5' else BASE
+        if origin == LEGACY_BASE:
+            check(items[app + '/wordpress/updates.json'] == PIN[app + '/wordpress/updates.json'], 'Legacy JSON changed')
         check(wp['slug'] == 'consent-control' and wp['version'] == v and
-              wp['package'] == BASE + key and wp['sha256'] == items[key], 'WP mismatch ' + app)
+              wp['package'] == origin + key and wp['sha256'] == items[key], 'WP mismatch ' + app)
     print('Verified', len(items), 'paths', versions, 'legacy WordPress 2.0.3')
     return versions
 
@@ -146,7 +153,7 @@ def mirror(site):
     for key, digest in PIN.items():
         path = site / key
         if not path.exists():
-            data = download(BASE, key, digest)
+            data = download(LEGACY_BASE, key, digest)
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open('xb') as f:
                 f.write(data)
