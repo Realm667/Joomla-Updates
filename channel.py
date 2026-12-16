@@ -14,6 +14,9 @@ import zipfile
 
 BASE = 'https://plugins.dg-media.com/'
 LEGACY_BASE = 'https://plugins.pulswerk.net/'
+# The old server now supplies one-time migration feeds. Restore the initial
+# inventory only from the public revision before the first channel release.
+SNAPSHOT = 'https://raw.githubusercontent.com/Realm667/Joomla-Updates/62e4ac66b5bf0658e1b19e4eaf6f23476e693312/site/'
 SUITE = 'dgm-plugin-suite'
 CC = 'dgm-consent-control'
 OLD = 'nicepagecustomconsent'
@@ -153,7 +156,7 @@ def mirror(site):
     for key, digest in PIN.items():
         path = site / key
         if not path.exists():
-            data = download(LEGACY_BASE, key, digest)
+            data = download(SNAPSHOT, key, digest)
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open('xb') as f:
                 f.write(data)
