@@ -16,6 +16,8 @@ BASE = 'https://plugins.pulswerk.net/'
 SUITE = 'dgm-plugin-suite'
 CC = 'dgm-consent-control'
 OLD = 'nicepagecustomconsent'
+INDEXES = {'index.htm', 'index.html'}
+INDEX_HASH = 'aa058520b03fc672b3e502939a4689b069382208fda291fe45f0877a56eb9886'
 PIN = json.loads(Path(__file__).with_name('inventory.json').read_text('utf8'))
 SHA = lambda data: hashlib.sha256(data).hexdigest()
 V = r'(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)'
@@ -69,8 +71,10 @@ def files(site):
         check(not p.is_symlink(), 'Symlink: ' + str(p))
         if p.is_file():
             key = p.relative_to(site).as_posix()
-            check(key in PIN or key in CHANGELOGS or ZIP.fullmatch(key), 'Unexpected public file: ' + key)
+            check(key in INDEXES or key in PIN or key in CHANGELOGS or ZIP.fullmatch(key), 'Unexpected public file: ' + key)
             result[key] = SHA(p.read_bytes())
+            if key in INDEXES:
+                check(result[key] == INDEX_HASH, 'Unexpected landing page: ' + key)
     return result
 
 
@@ -78,7 +82,7 @@ def verify(site, baseline=False):
     items = files(site)
     check(PIN.keys() <= items.keys(), 'Missing historical paths: ' + str(PIN.keys() - items.keys()))
     if baseline:
-        check(items == PIN, 'Baseline mismatch')
+        check({k: v for k, v in items.items() if k not in INDEXES} == PIN, 'Baseline mismatch')
     for k, h in PIN.items():
         if k not in MUTABLE:
             check(items[k] == h, 'Frozen file changed: ' + k)
