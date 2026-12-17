@@ -3,6 +3,22 @@
   <changelog>
     <element>pkg_npcc</element>
     <type>package</type>
+    <version>2.0.7</version>
+    <note>
+      <item>Joomla mit Convert Forms und Google reCAPTCHA v3 zeigt den Status des Spam-Schutzes direkt im Formular. Die Freigabe erhält Eingaben und aktiviert den Versand ohne Neuladen. Bei Ladefehlern ist ein neuer Versuch möglich. Unter „Dienste“ lässt sich eine alternative Kontaktadresse eintragen. Das WordPress-Paket übernimmt die gemeinsamen Sprach- und Stiländerungen.</item>
+    </note>
+  </changelog>
+  <changelog>
+    <element>nicepagecustomconsent</element>
+    <type>plugin</type>
+    <version>2.0.7</version>
+    <note>
+      <item>Joomla mit Convert Forms und Google reCAPTCHA v3 zeigt den Status des Spam-Schutzes direkt im Formular. Die Freigabe erhält Eingaben und aktiviert den Versand ohne Neuladen. Bei Ladefehlern ist ein neuer Versuch möglich. Unter „Dienste“ lässt sich eine alternative Kontaktadresse eintragen. Das WordPress-Paket übernimmt die gemeinsamen Sprach- und Stiländerungen.</item>
+    </note>
+  </changelog>
+  <changelog>
+    <element>pkg_npcc</element>
+    <type>package</type>
     <version>2.0.6</version>
     <note>
       <item>DGM Consent Control bezieht künftige Updates für Joomla und WordPress über https://plugins.dg-media.com/. Joomla übernimmt die neue Paketquelle. WordPress aktualisiert den Update-Cache.</item>

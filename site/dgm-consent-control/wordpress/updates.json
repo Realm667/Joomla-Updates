@@ -1,10 +1,10 @@
 {
   "slug": "consent-control",
-  "version": "2.0.6",
+  "version": "2.0.7",
   "requires": "6.2",
   "requires_php": "8.1",
   "tested": "7.2",
-  "sha256": "e112a2704aacbf3b2553155fd0942f333d2f0e124f877f844d0afaa0c2c84d08",
-  "package": "https://plugins.dg-media.com/dgm-consent-control/wordpress/releases/consent-control-wordpress-2.0.6.zip",
-  "changes": "DGM Consent Control bezieht künftige Updates für Joomla und WordPress über https://plugins.dg-media.com/. Joomla übernimmt die neue Paketquelle. WordPress aktualisiert den Update-Cache."
+  "sha256": "524f88a79552d35705ee47eccd126a1e6e4396151168dd0a4da7a415922181eb",
+  "package": "https://plugins.dg-media.com/dgm-consent-control/wordpress/releases/consent-control-wordpress-2.0.7.zip",
+  "changes": "Joomla mit Convert Forms und Google reCAPTCHA v3 zeigt den Status des Spam-Schutzes direkt im Formular. Die Freigabe erhält Eingaben und aktiviert den Versand ohne Neuladen. Bei Ladefehlern ist ein neuer Versuch möglich. Unter „Dienste“ lässt sich eine alternative Kontaktadresse eintragen. Das WordPress-Paket übernimmt die gemeinsamen Sprach- und Stiländerungen."
 }
