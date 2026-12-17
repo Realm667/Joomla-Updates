@@ -45,7 +45,18 @@ def version(value):
     return tuple(map(int, value.split('.')))
 
 
-def safe_zip(data, depth=0):
+# Only these Joomla schema files may be distributed. Keep existing digests
+# when adding migrations so previously published packages remain verifiable.
+MENU_SQL = {
+    'sql/install.sql': {'de404438d780e17a2b39a16e65bf3fbdc3fbb25f5a311dd30588c9e4411045ed'},
+    'sql/uninstall.sql': {'34eb54d9b0ae07f82a71ae5caab8b42abc077ac6b0359906d65b0c4c20845a4b'},
+    'sql/updates/1.9.1.sql': {'96f79344505c37e800537358576a67f70f8442e73f2a09de155fde063b05546a'},
+    'sql/updates/1.11.0.sql': {'a1fb95650fc766e6555e356df50bd4b50c82ddc364425707bfef7a56aeba516e'},
+}
+
+
+def safe_zip(data, package='', nested=()):
+    depth = len(nested)
     check(depth < 3, 'Nested ZIP depth')
     legacy = depth == 0 and SHA(data) == PIN['nicepagecustomconsent/releases/plg_system_nicepagecustomconsent-1.0.19.zip']
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
@@ -62,11 +73,16 @@ def safe_zip(data, depth=0):
             check(not p.is_absolute() and '\\' not in name and ':' not in name and
                   not any(x.startswith('.') for x in p.parts) and
                   (m.external_attr >> 28) != 10, 'Unexpected ZIP entry: ' + name)
-            check(p.suffix.lower() not in {'.key', '.pem', '.sql', '.log', '.bak', '.pfx'}, name)
+            check(p.suffix.lower() not in {'.key', '.pem', '.log', '.bak', '.pfx'}, name)
             content = archive.read(m)
+            if p.suffix.lower() == '.sql':
+                check(re.fullmatch(rf'{SUITE}/pkg_dgmsuite-{V}\.zip', package)
+                      and nested == ('packages/plg_system_dgmmenupassword.zip',)
+                      and SHA(content.replace(b'\r\n', b'\n')) in MENU_SQL.get(name, ()),
+                      'Unexpected SQL: ' + name)
             check(not re.search(rb'-----BEGIN [\w ]*PRIVATE KEY|github_pat_[A-Za-z0-9_]{40,}|gh[pousr]_[A-Za-z0-9]{36}', content), name)
             if name.endswith('.zip'):
-                safe_zip(content, depth + 1)
+                safe_zip(content, package, nested + (name,))
 
 
 def files(site):
@@ -92,7 +108,7 @@ def verify(site, baseline=False):
             check(items[k] == h, 'Frozen file changed: ' + k)
     for k in items:
         if k.endswith('.zip'):
-            safe_zip((site / k).read_bytes())
+            safe_zip((site / k).read_bytes(), k)
     versions = {}
     for k, (element, kind) in XML.items():
         root = ET.parse(site / k).getroot()
